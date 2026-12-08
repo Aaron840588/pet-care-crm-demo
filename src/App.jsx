@@ -97,6 +97,7 @@ function AppContent({ onLogout }) {
   const syncBg    = syncStatus === 'online' ? '#e6f7ed' : syncStatus === 'offline' ? '#fff4e0' : '#f0f0f0';
   const syncColor = syncStatus === 'online' ? 'var(--green)' : syncStatus === 'offline' ? 'var(--orange)' : 'var(--gray)';
   const showOfflineBanner = syncStatus === 'offline' && !offlineDismissed;
+  const isDemo = import.meta.env.VITE_DEMO_MODE !== 'false';
 
   return (
     <div className="app-container">
@@ -109,6 +110,12 @@ function AppContent({ onLogout }) {
       />
 
       <div className="main-wrapper">
+        {isDemo && (
+          <div role="note" style={{ padding: "12px 20px", background: "#f0fce8", color: "#173d12" }}>
+            Public demo — fictional records only. All changes reset on refresh.{" "}
+            <button type="button" onClick={() => window.location.reload()}>Reset demo</button>
+          </div>
+        )}
         {/* Offline Banner */}
         {showOfflineBanner && (
           <div className="offline-banner">
@@ -246,7 +253,6 @@ export default function App() {
     <ErrorBoundary>
       <DataProvider>
         <ToastProvider>
-          {isDemo && <div role="note" style={{ padding: "12px 20px", background: "#f0fce8", color: "#173d12" }}>Public demo — fictional records only. All changes reset on refresh. <button type="button" onClick={() => window.location.reload()}>Reset demo</button></div>}
           <AppContent onLogout={handleLogout} />
         </ToastProvider>
       </DataProvider>

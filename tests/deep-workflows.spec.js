@@ -120,3 +120,15 @@ test('own-pet and donation records save in the synthetic session', async ({ page
   await page.getByRole('button', { name: 'Save Donation', exact: true }).click();
   await expect(page.getByText('Demo Donor', { exact: true }).first()).toBeVisible();
 });
+
+test('key tracker status dropdown is clickable and demo banner clears desktop sidebar', async ({ page, isMobile }) => {
+  if (!isMobile) {
+    const bannerBox = await page.getByRole('note').boundingBox();
+    expect(bannerBox).not.toBeNull();
+    expect(bannerBox.x).toBeGreaterThanOrEqual(230);
+  }
+  await navigate(page, 'Key Tracker', isMobile);
+  await page.locator('button[title="Tap to change status"]').first().click();
+  await page.getByRole('button', { name: /Returned\s+Returned to owner/i }).click();
+  await expect(page.getByText(/→ Returned/).first()).toBeVisible();
+});

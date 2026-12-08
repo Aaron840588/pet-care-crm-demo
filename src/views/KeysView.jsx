@@ -118,7 +118,7 @@ function KeyCard({ c, onSetStatus, openDropdown, setOpenDropdown }) {
       </div>
 
       {/* Header: name + status */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '14px', position: 'relative', zIndex: 1 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '14px', position: 'relative', zIndex: isOpen ? 20 : 1 }}>
         <div>
           <div style={{ fontWeight: 800, fontSize: '16px', color: 'var(--black)', marginBottom: '2px' }}>{c.name}</div>
           <div style={{ fontSize: '12px', color: 'var(--gray)' }}>{c.address || <i>No address on file</i>}</div>
